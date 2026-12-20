@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Clean Quote Calculator for Solo House Cleaners — Cleaning Business Profit Calculator</title>
+<meta name="description" content="Free first clean quote calculator for solo house cleaners: quote the first clean as a range with a condition clause, price add-ons separately, set a recurring price, and check your profit before you send the quote.">
+<meta name="robots" content="index,follow">
+<style>
+  :root{--ink:#17352f;--muted:#5b6f6a;--teal:#0f766e;--teal-dark:#115e59;--bg:#f2f7f5;--card:#ffffff;--line:#d7e5e0;--warn:#b45309;--warn-bg:#fff7e8;--bad:#b91c1c;--bad-bg:#fef2f2;--good:#15803d;--good-bg:#f0fdf4;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  header{padding:18px 2px 6px}
+  h1{font-size:1.65rem;line-height:1.2;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0;max-width:42rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:1.4rem}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card h2{font-size:1.05rem;margin:0 0 12px}
+  label{display:block;font-size:.88rem;font-weight:600;margin:12px 0 4px}
+  label:first-of-type{margin-top:0}
+  .hint{font-size:.8rem;color:var(--muted);font-weight:400}
+  input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .addon{display:grid;grid-template-columns:auto 1fr 110px;gap:10px;align-items:center;margin-top:10px}
+  .addon label{margin:0;font-weight:500}
+  .addon input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
+  .big{font-size:1.55rem;font-weight:800;color:var(--teal-dark);line-height:1.25}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .kv:last-child{border-bottom:none}
+  .kv b{text-align:right;white-space:nowrap}
+  .verdict{border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
+  .verdict.good{background:var(--good-bg);color:var(--good)}
+  .verdict.warn{background:var(--warn-bg);color:var(--warn)}
+  .verdict.bad{background:var(--bad-bg);color:var(--bad)}
+  textarea{width:100%;min-height:210px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.92rem;resize:vertical;background:#fbfdfc;color:var(--ink)}
+  button{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
+  button:hover{background:var(--teal-dark)}
+  .note{font-size:.82rem;color:var(--muted);margin-top:14px}
+  .full{grid-column:1/-1}
+  .prose{margin-top:18px}
+  .prose p{margin:0 0 10px}
+  .prose ul{margin:6px 0 10px;padding-left:20px}
+  .cta{display:block;text-align:center;background:var(--teal);color:#fff;text-decoration:none;border-radius:10px;padding:14px 18px;font-weight:700;margin-top:12px}
+  .cta:hover{background:var(--teal-dark)}
+  .price{font-size:1.3rem;font-weight:800;color:var(--teal-dark)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>First Clean Quote Calculator for Solo House Cleaners</h1>
+    <p class="sub">Quote the first clean as a <strong>range</strong> (because you cannot know the home's condition over the phone), price add-ons separately, and check whether the job loses money <em>before</em> you send the quote.</p>
+  </header>
+
+  <section class="card prose" aria-label="Why quote a range">
+    <h2>Why first cleans lose money</h2>
+    <p>The most common pricing trap for solo cleaners is the underestimated first clean: you quote three hours over the phone, arrive to find a home that needs five, and either work the extra hours for free or re-quote at the door. Worse, if that low first price becomes the recurring price, the same mistake repeats every visit — on a biweekly schedule, 26 times a year.</p>
+    <p>This free cleaning business profit calculator protects that first quote three ways: it prices a <strong>range</strong> instead of one fragile number, it adds a plain-English <strong>condition clause</strong> (final price confirmed on arrival; if it takes less time, the client pays the lower end), and it quotes the recurring price as a <strong>starting point confirmed after the first clean</strong>, once you know how long the home actually takes. Add-ons like the inside oven or fridge are always priced separately, never buried in the base price.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>1. Your numbers</h2>
+
+      <label>Estimated total job hours <span class="hint">(cleaning + travel + wrap-up)</span></label>
+      <div class="row">
+        <div><label class="hint" for="hoursLow">Low estimate</label><input id="hoursLow" type="number" min="0" step="0.25" value="3"></div>
+        <div><label class="hint" for="hoursHigh">High estimate</label><input id="hoursHigh" type="number" min="0" step="0.25" value="5"></div>
+      </div>
+
+      <label for="hourly">Your labor cost / target pay ($ per hour)</label>
+      <input id="hourly" type="number" min="0" step="1" value="30">
+      <p class="hint">Use what your time must earn, including payroll costs if you pay a helper. Do not leave your own labor at $0.</p>
+
+      <div class="row">
+        <div><label for="supplies">Supplies ($)</label><input id="supplies" type="number" min="0" step="1" value="10"></div>
+        <div><label for="travel">Travel / mileage ($)</label><input id="travel" type="number" min="0" step="1" value="12"></div>
+      </div>
+
+      <label for="margin">Target profit margin (%)</label>
+      <input id="margin" type="number" min="0" max="90" step="1" value="25">
+      <p class="hint">Margin is calculated correctly as price = cost ÷ (1 − margin), not cost + markup.</p>
+
+      <label>Add-ons <span class="hint">(priced separately, never buried in the base price)</span></label>
+      <div class="addon"><input type="checkbox" id="addonOvenOn" checked><label for="addonOvenOn">Inside oven</label><input id="addonOven" type="number" min="0" step="1" value="55" aria-label="Inside oven price"></div>
+      <div class="addon"><input type="checkbox" id="addonFridgeOn"><label for="addonFridgeOn">Inside fridge</label><input id="addonFridge" type="number" min="0" step="1" value="45" aria-label="Inside fridge price"></div>
+      <div class="addon"><input type="checkbox" id="addonWindowsOn"><label for="addonWindowsOn">Interior windows</label><input id="addonWindows" type="number" min="0" step="1" value="40" aria-label="Interior windows price"></div>
+      <div class="addon"><input type="checkbox" id="addonLaundryOn"><label for="addonLaundryOn">Laundry / linens</label><input id="addonLaundry" type="number" min="0" step="1" value="25" aria-label="Laundry price"></div>
+      <p class="hint">Add-on amounts are the flat prices you charge the client. Edit them to your market; the defaults are examples only.</p>
+
+      <label for="planned">Quote you were thinking of sending ($) <span class="hint">optional — loss check</span></label>
+      <input id="planned" type="number" min="0" step="1" placeholder="e.g. 180">
+    </section>
+
+    <section class="card" aria-label="Results">
+      <h2>2. Your protected quote</h2>
+      <div class="hint">First-clean total (base range + selected add-ons)</div>
+      <div class="big" id="firstRange">—</div>
+      <div class="kv"><span>Base price range (before add-ons)</span><b id="baseRange">—</b></div>
+      <div class="kv"><span>Add-ons, itemised</span><b id="addonsTotal">—</b></div>
+      <div class="kv"><span>Suggested recurring price (from)</span><b id="recurring">—</b></div>
+      <div class="kv"><span>Your cost floor (low–high hours)</span><b id="costFloor">—</b></div>
+      <div class="kv"><span>Profit at high-end hours, high-end price</span><b id="profitHigh">—</b></div>
+      <div class="verdict warn" id="verdict">Enter a quote above to check whether this job loses money.</div>
+      <p class="note">Recurring price starts from the low-hours base price with no add-ons, and is confirmed after the first clean once you know the real time. That stops one underestimated first clean from repeating every visit.</p>
+    </section>
+
+    <section class="card full" aria-label="Quote text">
+      <h2>3. Copy-and-send quote text</h2>
+      <textarea id="quoteText" readonly></textarea>
+      <button id="copyBtn" type="button">Copy quote text</button>
+      <p class="note" id="copyMsg" role="status"></p>
+    </section>
+  </div>
+
+  <section class="card prose" aria-label="Free calculator vs full toolkit">
+    <h2>Free calculator vs. the full Cleaning Business Toolkit</h2>
+    <p><strong>This free calculator</strong> handles one quote at a time: first-clean range, itemised add-ons, recurring starting price, cost floor, a loss check on the quote you were about to send, and copy-and-send quote text with the condition clause. Nothing is saved.</p>
+    <p><strong>The paid Cleaning Business Toolkit</strong> is the system around those quotes, for solo house cleaners with recurring clients:</p>
+    <ul>
+      <li>Excel workbook (8 sheets): dashboard, clients CRM, jobs &amp; recurring schedule, payments &amp; overdue tracking, expenses, a room-based quote calculator with add-ons and frequency discounts, price list and 10 copy-and-send message scripts</li>
+      <li>Dashboard KPIs that calculate automatically: recurring monthly value, unpaid balance, profit and effective hourly rate</li>
+      <li>A duplicate-ready Notion template with connected Clients, Jobs, Payments and Expenses databases</li>
+      <li>User guide PDF with a 30-minute setup and weekly workflow</li>
+    </ul>
+    <p>Honest limits: it is an organising tool, not field-service software — no online booking, automatic reminders, payment processing or calendar sync. You send the included scripts yourself.</p>
+    <p class="price">$12 one-time — no subscription</p>
+    <a class="cta" href="https://grindglowstudio.gumroad.com/l/easjbw">Get the Cleaning Business Toolkit on Gumroad — $12</a>
+  </section>
+
+  <p class="note">Estimates only — cleaning prices vary by city, home condition and scope, and the default add-on amounts are examples to edit for your market. This calculator is not financial, tax, legal or pricing advice. Nothing you type is sent or stored; all calculation happens in your browser, and this page loads no trackers or external resources.</p>
+</div>
+
+<script>
+"use strict";
+// CALC_START
+function calculateQuote(input) {
+  var hoursLow = Math.max(0, Number(input.hoursLow) || 0);
+  var hoursHigh = Math.max(0, Number(input.hoursHigh) || 0);
+  if (hoursHigh < hoursLow) { var t = hoursLow; hoursLow = hoursHigh; hoursHigh = t; }
+  var hourly = Math.max(0, Number(input.hourly) || 0);
+  var supplies = Math.max(0, Number(input.supplies) || 0);
+  var travel = Math.max(0, Number(input.travel) || 0);
+  var marginPct = Math.min(90, Math.max(0, Number(input.marginPct) || 0));
+  var margin = marginPct / 100;
+  var addons = (input.addons || []).filter(function (a) { return a && a.selected; })
+    .map(function (a) { return { name: String(a.name), price: Math.max(0, Number(a.price) || 0) }; });
+  var addonsTotal = addons.reduce(function (s, a) { return s + a.price; }, 0);
+
+  var fixed = supplies + travel;
+  var costLow = hoursLow * hourly + fixed;
+  var costHigh = hoursHigh * hourly + fixed;
+  // Correct margin math: price = cost / (1 - margin). Markup (cost * (1+margin)) is NOT margin.
+  var baseLow = costLow / (1 - margin);
+  var baseHigh = costHigh / (1 - margin);
+  var firstLow = baseLow + addonsTotal;
+  var firstHigh = baseHigh + addonsTotal;
+  var recurring = baseLow; // maintenance starting point, add-ons excluded, confirmed after first clean
+  var profitAtHigh = baseHigh - costHigh;
+
+  var planned = (input.planned === "" || input.planned === null || input.planned === undefined)
+    ? null : Math.max(0, Number(input.planned) || 0);
+  var verdict = null;
+  if (planned !== null) {
+    var basePortion = planned - addonsTotal; // add-on prices are assumed to cover their own labour
+    if (basePortion < costLow) {
+      verdict = { level: "bad", shortfallVsLow: costLow - basePortion, shortfallVsHigh: costHigh - basePortion,
+        effectiveHourlyHigh: hoursHigh > 0 ? (basePortion - fixed) / hoursHigh : 0 };
+    } else if (basePortion < costHigh) {
+      verdict = { level: "warn", shortfallVsLow: 0, shortfallVsHigh: costHigh - basePortion,
+        effectiveHourlyHigh: hoursHigh > 0 ? (basePortion - fixed) / hoursHigh : 0 };
+    } else {
+      verdict = { level: "good", shortfallVsLow: 0, shortfallVsHigh: 0,
+        effectiveHourlyHigh: hoursHigh > 0 ? (basePortion - fixed) / hoursHigh : 0 };
+    }
+  }
+  return {
+    hoursLow: hoursLow, hoursHigh: hoursHigh, hourly: hourly, fixed: fixed,
+    marginPct: marginPct, addons: addons, addonsTotal: addonsTotal,
+    costLow: costLow, costHigh: costHigh, baseLow: baseLow, baseHigh: baseHigh,
+    firstLow: firstLow, firstHigh: firstHigh, recurring: recurring,
+    profitAtHigh: profitAtHigh, planned: planned, verdict: verdict
+  };
+}
+// CALC_END
+
+function money(n) { return "$" + n.toFixed(2); }
+function moneyRound(n) { return "$" + Math.ceil(n / 5) * 5; } // quote text rounds UP to nearest $5, never down
+function el(id) { return document.getElementById(id); }
+
+function readInput() {
+  return {
+    hoursLow: el("hoursLow").value, hoursHigh: el("hoursHigh").value,
+    hourly: el("hourly").value, supplies: el("supplies").value, travel: el("travel").value,
+    marginPct: el("margin").value, planned: el("planned").value,
+    addons: [
+      { name: "Inside oven", selected: el("addonOvenOn").checked, price: el("addonOven").value },
+      { name: "Inside fridge", selected: el("addonFridgeOn").checked, price: el("addonFridge").value },
+      { name: "Interior windows", selected: el("addonWindowsOn").checked, price: el("addonWindows").value },
+      { name: "Laundry / linens", selected: el("addonLaundryOn").checked, price: el("addonLaundry").value }
+    ]
+  };
+}
+
+function render() {
+  var r = calculateQuote(readInput());
+  el("firstRange").textContent = money(r.firstLow) + " – " + money(r.firstHigh);
+  el("baseRange").textContent = money(r.baseLow) + " – " + money(r.baseHigh);
+  el("addonsTotal").textContent = r.addons.length
+    ? r.addons.map(function (a) { return a.name + " " + money(a.price); }).join(" · ") + "  =  " + money(r.addonsTotal)
+    : "$0.00 (none selected)";
+  el("recurring").textContent = "from " + money(r.recurring) + " / visit";
+  el("costFloor").textContent = money(r.costLow) + " – " + money(r.costHigh);
+  el("profitHigh").textContent = money(r.profitAtHigh);
+
+  var v = el("verdict");
+  if (!r.verdict) {
+    v.className = "verdict warn";
+    v.textContent = "Enter the quote you were thinking of sending to check whether this job loses money. Quoting the low end while the job takes the high-end hours is how first cleans lose money.";
+  } else if (r.verdict.level === "bad") {
+    v.className = "verdict bad";
+    v.textContent = "Losing money: " + money(r.planned) + " is " + money(r.verdict.shortfallVsLow) +
+      " below even your low-hours cost floor (add-ons excluded from the base). At high-end hours your effective pay is " +
+      money(r.verdict.effectiveHourlyHigh) + "/hr before profit. Raise the quote or cut scope.";
+  } else if (r.verdict.level === "warn") {
+    v.className = "verdict warn";
+    v.textContent = "Risky: " + money(r.planned) + " only works if the job takes the low-end hours. If it runs to " +
+      r.hoursHigh + " hours you are " + money(r.verdict.shortfallVsHigh) + " under your cost floor. Quote the range, not a single low number.";
+  } else {
+    v.className = "verdict good";
+    v.textContent = "Covered: " + money(r.planned) + " clears your cost floor even at high-end hours. Effective pay at high-end hours: " +
+      money(r.verdict.effectiveHourlyHigh) + "/hr before profit.";
+  }
+
+  var lines = [];
+  lines.push("Hi! Based on what you described, here is my quote:");
+  lines.push("");
+  lines.push("First clean: " + moneyRound(r.firstLow) + "–" + moneyRound(r.firstHigh) +
+    " (final price confirmed on arrival, based on the home's actual condition and the time needed).");
+  if (r.addons.length) {
+    lines.push("Included add-ons, priced separately: " +
+      r.addons.map(function (a) { return a.name.toLowerCase() + " " + money(a.price); }).join(", ") + ".");
+  }
+  lines.push("Ongoing recurring visits: from " + moneyRound(r.recurring) +
+    " per visit, confirmed after the first clean once I know how long your home actually takes.");
+  lines.push("");
+  lines.push("Why a range for the first visit? I can't see the home's condition over the phone, and I don't want to guess low and then rush or re-quote at your door. If it takes less time, you pay the lower end.");
+  lines.push("");
+  lines.push("Want me to hold a slot? Reply with a day that works and I'll confirm.");
+  el("quoteText").value = lines.join("\n");
+}
+
+document.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", render); i.addEventListener("change", render); });
+el("copyBtn").addEventListener("click", function () {
+  var ta = el("quoteText");
+  ta.select();
+  function done() { el("copyMsg").textContent = "Copied. Paste it into your text or email — edit the greeting to sound like you."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand("copy"); done(); });
+  } else { document.execCommand("copy"); done(); }
+});
+render();
+</script>
+</body>
+</html>
